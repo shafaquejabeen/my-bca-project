@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: 'Segoe UI', sans-serif; text-align: center; padding: 20px; background: #f0f2f5; }
+  .card { background: #0078d4; color: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); max-width: 400px; margin: auto; }
+  input { padding: 15px; width: 85%; border-radius: 10px; border: none; margin-top: 15px; font-size: 16px; }
+  .btn { background: #ffcc00; color: #333; border: none; padding: 15px 30px; border-radius: 10px; font-weight: bold; margin-top: 20px; cursor: pointer; width: 100%; font-size: 18px; }
+  
+  #dashboard { display: none; text-align: left; max-width: 450px; margin: 20px auto; }
+  
+  /* clickable cards styling */
+  .item { background: white; padding: 20px; border-radius: 15px; margin-bottom: 15px; border-left: 6px solid #0078d4; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-decoration: none; display: block; transition: 0.3s; }
+  .item:active { transform: scale(0.95); background: #eef; }
+  .item h3 { color: #0078d4; margin: 0; }
+  .item p { color: #666; font-size: 14px; margin-top: 5px; }
+  .badge { background: #28a745; color: white; padding: 3px 8px; border-radius: 5px; font-size: 10px; font-weight: bold; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<div id="loginBox" class="card">
+  <h1>CampusConnect 🚀</h1>
+  <p>BCA Student Portal</p>
+  <input type="text" id="nameInput" placeholder="Enter your name...">
+  <button class="btn" onclick="showDashboard()">OPEN DASHBOARD</button>
+</div>
+
+<div id="dashboard">
+  <div style="text-align:center; background: white; padding: 20px; border-radius: 20px; margin-bottom: 20px;">
+    <h1 style="color: #0078d4;">Congratulations! 🎉</h1>
+    <h2 id="displayName" style="color: #333;"></h2>
+    <p>Your BCA Profile is now Fully Active.</p>
+  </div>
+
+  <a href="https://www.google.com/search?q=BCA+Study+Material+PDF" target="_blank" class="item">
+    <h3>📚 BCA E-Books <span class="badge">PDF</span></h3>
+    <p>Click here to download Semester 1-6 books.</p>
+  </a>
+
+  <a href="https://github.com/topics/bca-project" target="_blank" class="item">
+    <h3>📂 Final Projects <span class="badge">CODE</span></h3>
+    <p>Get ready-made source codes for your project.</p>
+  </a>
+
+  <div class="item" onclick="alert('Wait! Semester Notes are uploading...')">
+    <h3>📝 Exam Notes</h3>
+    <p>Handwritten notes for Java, C, and DBMS.</p>
+  </div>
+
+  <button class="btn" style="background:#0078d4; color:white;" onclick="location.reload()">LOGOUT</button>
+</div>
+
+<script>
+function showDashboard() {
+  var user = document.getElementById("nameInput").value;
+  if (user.trim() !== "") {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+    document.getElementById("displayName").innerHTML = "Welcome, " + user + "!";
+  } else {
+    alert("Please enter your name!");
+  }
+}
+</script>
+
+</body>
+</html>
